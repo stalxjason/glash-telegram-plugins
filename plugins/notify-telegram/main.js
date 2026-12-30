@@ -134,10 +134,12 @@ function onNotify(event, ctx) {
   var resp = ctx.http.request({
     url: targetUrl,
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Connection': 'close' },
     body: body,
-    timeoutMs: 10000,
+    // 宿主 onNotify 钩子总时限为 15s，单次请求上限取 13s 以留出脚本收尾余量。
+    timeoutMs: 13000,
     proxy: proxyMode,
+    followRedirects: false,
   });
 
   var rawBody = resp && resp.body ? String(resp.body) : '';
@@ -162,6 +164,10 @@ function onNotify(event, ctx) {
     detail = redactToken(detail, token);
     if (resp && resp.ok && !detail) {
       detail = '接口未返回有效的 Telegram Bot API 成功响应';
+    }
+    // sendMessage 非幂等，超时不做自动重发，避免服务端已受理时出现重复消息。
+    if (/context deadline exceeded|timeout|timed out/i.test(detail)) {
+      detail += '（注意：Telegram 可能已收到并发出该消息，请先查看会话确认，切勿立即重复发送；插件未自动重发。若频繁超时请更换代理节点、使用自定义反代或切换请求网络方式。）';
     }
     var status = (resp && resp.status) || 0;
     throw new Error('TG 推送失败 (HTTP ' + status + '): ' + (detail || '未知错误'));

@@ -1,0 +1,15 @@
+{
+  "name": "glash-telegram-plugins",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Glash Telegram Bot 通知第三方插件仓（支持自定义 tgapi）",
+  "scripts": {
+    "check": "node scripts/build-registry.mjs --check",
+    "test": "node scripts/test-plugin.mjs notify-telegram",
+    "build:registry": "node scripts/build-registry.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

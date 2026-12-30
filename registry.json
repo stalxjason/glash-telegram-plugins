@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "repoName": "Glash Telegram 通知插件仓",
+  "description": "Telegram Bot 通知第三方插件仓：支持自定义 tgapi 与本机代理",
+  "updatedAt": "2026-12-30T01:08:15.280Z",
+  "plugins": [
+    {
+      "id": "notify-telegram",
+      "name": "Telegram Bot 通知",
+      "description": "将 Glash 内核崩溃、订阅异常、智能选路切换及其他插件告警推送至 Telegram 私聊、群组或频道，支持自定义 TG API 反代地址与本机代理。",
+      "icon": "icon.svg",
+      "author": "stalxjason",
+      "authorUrl": "https://github.com/stalxjason",
+      "version": "1.0.0",
+      "minGlashVersion": "3.2.0",
+      "labels": [
+        "通知",
+        "Telegram"
+      ],
+      "capabilities": [
+        "notify"
+      ],
+      "permissions": [
+        "http"
+      ],
+      "history": {
+        "1.0.0": "首发：支持 Telegram Bot sendMessage 推送、自定义 TG API 地址、本机 Mihomo 代理/直连切换、MarkdownV2/HTML 自动转义与长消息截断"
+      },
+      "configSchema": [
+        {
+          "key": "botToken",
+          "label": "Bot Token",
+          "type": "string",
+          "secret": true,
+          "required": true,
+          "placeholder": "1234567890:AA...（向 @BotFather 获取）",
+          "description": "在 @BotFather 创建机器人后获取的 Token；表单中以密码形式隐藏显示。"
+        },
+        {
+          "key": "chatId",
+          "label": "Chat ID",
+          "type": "string",
+          "required": true,
+          "placeholder": "-1001234567890 或 @channelusername",
+          "description": "私聊填用户数字 ID，群组/超级群组填负数 ID，频道也可直接填 @频道用户名。"
+        },
+        {
+          "key": "tgapi",
+          "label": "自定义 TG API 地址（可选）",
+          "type": "string",
+          "default": "https://api.telegram.org",
+          "placeholder": "https://api.telegram.org",
+          "description": "Telegram Bot API 根地址或反向代理地址，自动拼接 /bot<Token>/sendMessage；兼容以 /bot 或 /sendMessage 结尾的地址，留空用官方地址。"
+        },
+        {
+          "key": "proxyMode",
+          "label": "请求网络方式",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "label": "经本机 Mihomo 代理（官方 API 推荐）",
+              "value": "auto"
+            },
+            {
+              "label": "直连（公网自建反代推荐）",
+              "value": "direct"
+            }
+          ],
+          "description": "auto 通过本机 Mihomo 代理端口转发并按当前规则分流；direct 不经过代理直接连接目标地址。"
+        },
+        {
+          "key": "parseMode",
+          "label": "消息格式",
+          "type": "select",
+          "default": "plain",
+          "options": [
+            {
+              "label": "纯文本（兼容所有告警内容，默认）",
+              "value": "plain"
+            },
+            {
+              "label": "HTML（标题加粗，自动转义正文）",
+              "value": "HTML"
+            },
+            {
+              "label": "MarkdownV2（自动转义特殊字符）",
+              "value": "MarkdownV2"
+            }
+          ],
+          "description": "默认纯文本不会因告警正文包含特殊符号导致解析失败；HTML 与 MarkdownV2 模式会自动转义正文。"
+        },
+        {
+          "key": "messageThreadId",
+          "label": "群组话题 ID（可选）",
+          "type": "number",
+          "min": 1,
+          "placeholder": "例如 12345",
+          "description": "发送到开启 Topics 的超级群组时填写话题 message_thread_id，留空则发送到主会话。"
+        },
+        {
+          "key": "disableWebPagePreview",
+          "label": "禁用链接预览",
+          "type": "boolean",
+          "default": true,
+          "description": "避免告警中的 URL 在 Telegram 中生成大卡片预览。"
+        }
+      ],
+      "homepage": "https://github.com/stalxjason/glash-telegram-plugins/tree/main/plugins/notify-telegram",
+      "mainPath": "plugins/notify-telegram/main.js",
+      "readmePath": "plugins/notify-telegram/README.md",
+      "iconPath": "plugins/notify-telegram/icon.svg",
+      "sha256": "9d9e4c3738d90b23d163a90d09c372d03829e9f0705c0b8a1cce762b2c995d4a",
+      "updatedAt": "2026-12-30T01:08:15.206Z"
+    }
+  ]
+}

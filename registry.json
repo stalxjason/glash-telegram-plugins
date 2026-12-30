@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repoName": "Glash Telegram 通知插件仓",
   "description": "Telegram Bot 通知第三方插件仓：支持自定义 tgapi 与本机代理",
-  "updatedAt": "2026-12-30T01:16:39.641Z",
+  "updatedAt": "2026-12-30T01:17:04.510Z",
   "plugins": [
     {
       "id": "notify-telegram",
@@ -112,7 +112,7 @@
       "readmePath": "plugins/notify-telegram/README.md",
       "iconPath": "plugins/notify-telegram/icon.svg",
       "sha256": "7c2ed58de304f1bee5ddf52dcb7d02468b2ac15840305ea959990f5a8c54e394",
-      "updatedAt": "2026-12-30T01:16:25.493Z"
+      "updatedAt": "2026-12-30T01:17:03.623Z"
     }
   ]
 }
